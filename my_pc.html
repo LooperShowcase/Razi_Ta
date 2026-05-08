@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Architecture // Personal Terminal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --slate-950: #020617;
+            --slate-900: #0f172a;
+            --crimson: #991b1b;
+            --accent: #f8fafc;
+        }
+
+        body {
+            background-color: var(--slate-950);
+            color: #cbd5e1;
+            font-family: 'Inter', sans-serif;
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .serif {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.4);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .spec-card {
+            background: rgba(15, 23, 42, 0.2);
+            border-left: 2px solid rgba(255, 255, 255, 0.05);
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .spec-card:hover {
+            border-left-color: var(--crimson);
+            background: rgba(153, 27, 27, 0.05);
+        }
+
+        .section-tag {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--crimson);
+            font-weight: 700;
+            display: block;
+            margin-bottom: 1rem;
+        }
+
+        .nav-link {
+            position: relative;
+            padding-bottom: 2px;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background-color: var(--crimson);
+            transition: width 0.3s;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .hero-image-container {
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .hero-image-container::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, transparent, var(--slate-950));
+        }
+
+        .game-tag {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            color: #94a3b8;
+            transition: all 0.3s ease;
+        }
+
+        .game-tag:hover {
+            border-color: var(--crimson);
+            color: white;
+            background: rgba(153, 27, 27, 0.1);
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="fixed top-0 w-full z-50 glass-panel px-8 py-5 flex justify-between items-center border-b border-white/5">
+        <div class="text-xl font-bold tracking-tighter text-white">
+            SYS<span class="text-red-700 italic">.</span>ARCH<span class="text-[10px] font-light text-slate-500 ml-2 uppercase tracking-[0.3em]">Documentation</span>
+        </div>
+         <div class="hidden md:flex space-x-8 text-xs uppercase font-semibold tracking-widest">
+            <a href="index4.html" class="nav-link text-white underline decoration-red-700 underline-offset-8">Home</a>
+           <a href="characters.html" class="nav-link text-slate-400 hover:text-white">Characters</a>
+            <a href="my_pc.html" class="nav-link text-slate-400 hover:text-white">My PC</a>
+            <a href="Rocketleague.html" class="nav-link text-slate-400 hover:text-white">Rocket League</a>
+        </div>
+    </nav>
+
+    <header class="relative pt-48 pb-20 px-8">
+        <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-16 items-center">
+            <div>
+                <span class="section-tag">Hardware Overview</span>
+                <h1 class="text-6xl font-extrabold text-white mb-8 leading-tight">
+                    The White <br><span class="italic text-red-800">Monolith.</span>
+                </h1>
+                <p class="text-lg text-slate-400 leading-relaxed mb-8">
+                    A high-performance gaming terminal designed for aesthetic clarity and raw computational power. Built around a minimalist white chassis, this system prioritizes thermal efficiency and high-fidelity output.
+                </p>
+                <div class="flex items-center gap-4 text-xs font-bold tracking-widest uppercase text-slate-500">
+                    <span class="w-12 h-[1px] bg-red-900"></span>
+                    Operational Status: Optimal
+                </div>
+            </div>
+            <div class="hero-image-container reveal">
+                <img src="https://m.media-amazon.com/images/I/81a6xDb+JVL.jpg" alt="White Gaming PC Case" class="w-full grayscale hover:grayscale-0 transition-all duration-700">
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-8 pb-32 space-y-32">
+        
+        <section class="reveal">
+            <span class="section-tag">Internal Components</span>
+            <div class="grid md:grid-cols-3 gap-6 mt-8">
+                <div class="spec-card">
+                    <h3 class="text-white text-sm uppercase tracking-widest font-bold mb-2">Graphics Processor</h3>
+                    <p class="text-2xl font-bold text-red-800 mb-2">RTX 4070</p>
+                    <p class="text-xs text-slate-500">Advanced ray-tracing and AI-driven frame generation for maximum fidelity.</p>
+                </div>
+                <div class="spec-card">
+                    <h3 class="text-white text-sm uppercase tracking-widest font-bold mb-2">Central Core</h3>
+                    <p class="text-2xl font-bold text-slate-200 mb-2">Intel i5 10th Gen</p>
+                    <p class="text-xs text-slate-500">Reliable multi-threaded performance for heavy multitasking and gaming logic.</p>
+                </div>
+                <div class="spec-card">
+                    <h3 class="text-white text-sm uppercase tracking-widest font-bold mb-2">Memory Module</h3>
+                    <p class="text-2xl font-bold text-slate-200 mb-2">16GB RAM</p>
+                    <p class="text-xs text-slate-500">High-speed synchronization ensuring stability across complex applications.</p>
+                </div>
+                <div class="spec-card">
+                    <h3 class="text-white text-sm uppercase tracking-widest font-bold mb-2">Storage Array</h3>
+                    <p class="text-2xl font-bold text-slate-200 mb-2">2TB SSD</p>
+                    <p class="text-xs text-slate-500">Massive archival capacity with near-instantaneous load times.</p>
+                </div>
+                <div class="spec-card">
+                    <h3 class="text-white text-sm uppercase tracking-widest font-bold mb-2">Thermal Solution</h3>
+                    <p class="text-2xl font-bold text-red-800 mb-2">Liquid Cooled</p>
+                    <p class="text-xs text-slate-500">A closed-loop water cooling system designed to maintain peak performance.</p>
+                </div>
+                <div class="spec-card">
+                    <h3 class="text-white text-sm uppercase tracking-widest font-bold mb-2">Form Factor</h3>
+                    <p class="text-2xl font-bold text-slate-200 mb-2">White Mid-Tower</p>
+                    <p class="text-xs text-slate-500">A clean, stylish aesthetic that integrates seamlessly into any workspace.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="reveal">
+            <div class="bg-white/5 p-12 rounded-lg border border-white/5">
+                <span class="section-tag">Tested Environments</span>
+                <h2 class="text-4xl text-white font-bold mb-8">Performance Benchmarks</h2>
+                <div class="flex flex-wrap gap-3">
+                    <span class="game-tag">Fortnite (Epic Settings)</span>
+                    <span class="game-tag">Valorant (High FPS)</span>
+                    <span class="game-tag">Counter-Strike 2</span>
+                    <span class="game-tag">Grand Theft Auto V</span>
+                    <span class="game-tag">Minecraft (RTX Shaders)</span>
+                    <span class="game-tag">Rocket League</span>
+                    <span class="game-tag">COD: Warzone</span>
+                    <span class="game-tag">Apex Legends</span>
+                    <span class="game-tag">Red Dead Redemption 2</span>
+                    <span class="game-tag">Cyberpunk 2077 (DLSS Enabled)</span>
+                    <span class="game-tag">Elden Ring</span>
+                </div>
+                <p class="mt-8 text-sm text-slate-500 italic">
+                    The RTX 4070 ensures smooth gameplay across all modern AAA titles, maintaining stable frame rates even at high resolutions.
+                </p>
+            </div>
+        </section>
+
+        <section class="reveal max-w-3xl mx-auto text-center space-y-8">
+            <span class="section-tag">Historical Perspective</span>
+            <h2 class="text-4xl text-white font-bold italic">The Evolution of the Machine</h2>
+            <p class="text-slate-400 leading-relaxed">
+                Computers have improved a lot over the years. In the past, machines like the ENIAC occupied entire rooms, yet possessed a fraction of the power found in a modern smartphone. They were slow, expensive, and limited to specialized military or scientific research.
+            </p>
+            <p class="text-slate-400 leading-relaxed">
+                Over time, the transition from vacuum tubes to transistors and finally to microchips revolutionized our world. Technology developed at an exponential rate, allowing computers to become faster, smaller, and more accessible. Modern systems, like the one documented here, leverage advanced cooling and specialized graphics processors to perform tasks—from real-time ray tracing to complex neural networks—that were once considered impossible.
+            </p>
+            <div class="pt-8">
+                <span class="text-4xl">💻</span>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-900/50 border-t border-white/5 py-20 px-8 text-center">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-xl font-bold tracking-tighter text-white mb-4">
+                SYS<span class="text-red-700 italic">.</span>ARCH
+            </div>
+            <p class="text-[10px] text-slate-500 uppercase tracking-[0.5em] mb-8">
+                Hardware Archival Project // Razi Talhami
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Intersection Observer for scroll reveal
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+    </script>
+</body>
+</html>

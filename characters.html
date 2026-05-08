@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mr. Robot // Character Encyclopedia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --slate-950: #020617;
+            --slate-900: #0f172a;
+            --crimson: #991b1b;
+            --accent: #f8fafc;
+        }
+
+        body {
+            background-color: var(--slate-950);
+            color: #cbd5e1;
+            font-family: 'Inter', sans-serif;
+            line-height: 1.7;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .character-hero {
+            height: 500px;
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+        }
+
+        .character-hero img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(40%) contrast(1.1);
+            transition: transform 0.7s ease;
+        }
+
+        .character-card:hover .character-hero img {
+            transform: scale(1.05);
+            filter: grayscale(0%);
+        }
+
+        .gradient-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 70%;
+            background: linear-gradient(to top, var(--slate-950) 10%, transparent);
+        }
+
+        .stat-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--crimson);
+            font-weight: 700;
+        }
+
+        .nav-link {
+            position: relative;
+            padding-bottom: 4px;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background-color: var(--crimson);
+            transition: width 0.3s;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .badge {
+            background: rgba(153, 27, 27, 0.1);
+            border: 1px solid rgba(153, 27, 27, 0.3);
+            color: #fca5a5;
+            padding: 2px 10px;
+            border-radius: 99px;
+            font-size: 0.75rem;
+        }
+    </style>
+</head>
+<body class="selection:bg-red-900 selection:text-white">
+
+    <nav class="fixed top-0 w-full z-50 glass-panel px-6 py-4 flex justify-between items-center border-b border-white/10">
+        <div class="text-xl font-bold tracking-tighter text-white">
+            MR<span class="text-red-700 italic">.</span>ROBOT<span class="text-xs font-light text-slate-500 ml-2 uppercase tracking-widest">Archive</span>
+        </div>
+        <div class="hidden md:flex space-x-8 text-xs uppercase font-semibold tracking-widest">
+            <a href="index4.html" class="nav-link text-white underline decoration-red-700 underline-offset-8">Home</a>
+           <a href="characters.html" class="nav-link text-slate-400 hover:text-white">Characters</a>
+            <a href="my_pc.html" class="nav-link text-slate-400 hover:text-white">My PC</a>
+            <a href="Rocketleague.html" class="nav-link text-slate-400 hover:text-white">Rocket League</a>
+        </div>
+    </nav>
+
+    <header class="pt-32 pb-20 px-6 text-center max-w-4xl mx-auto">
+        <span class="stat-label mb-4 block">Psychological Analysis & Personnel Records</span>
+        <h1 class="text-5xl md:text-7xl font-extrabold text-white mb-6">The Human <span class="italic text-red-700">Cost</span></h1>
+        <p class="text-lg text-slate-400 leading-relaxed">
+            A comprehensive study of the individuals caught in the crossfire of the Five/Nine hack, E-Corp's collapse, and the quest for global revolution.
+        </p>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-6 pb-24 space-y-32">
+
+        <section class="character-card grid md:grid-cols-2 gap-12 items-center">
+            <div class="character-hero shadow-2xl">
+                <img src="https://placehold.co/800x1000/0f172a/991b1b?text=Elliot+Alderson" alt="Elliot Alderson">
+                <div class="gradient-overlay"></div>
+                <div class="absolute bottom-8 left-8">
+                    <h2 class="text-4xl text-white font-bold">Elliot Alderson</h2>
+                    <div class="flex gap-2 mt-2">
+                        <span class="badge">Protagonist</span>
+                        <span class="badge">Unreliable Narrator</span>
+                    </div>
+                </div>
+            </div>
+            <div class="space-y-6">
+                <div>
+                    <span class="stat-label">Core Conflict</span>
+                    <h3 class="text-2xl text-white font-semibold mt-1">Dissociation & Moral Agency</h3>
+                </div>
+                <p class="text-slate-300">
+                    Elliot is a cyber-security engineer by day and a vigilante hacker by night. His character is defined by his profound social anxiety and Dissociative Identity Disorder (DID). Unlike typical heroes, Elliot's journey is internal; he is a man at war with his own mind, struggling to distinguish reality from the "illusions" he projects to cope with past trauma.
+                </p>
+                <div class="grid grid-cols-2 gap-4 border-t border-white/5 pt-6">
+                    <div>
+                        <span class="stat-label">Relationship with Father</span>
+                        <p class="text-sm text-slate-400 mt-1">Driven by the trauma of Edward Alderson's death and the Washington Township scandal.</p>
+                    </div>
+                    <div>
+                        <span class="stat-label">Primary Motivation</span>
+                        <p class="text-sm text-slate-400 mt-1">The desire to "save the world" by deleting the debt that enslaves humanity.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="character-card grid md:grid-cols-2 gap-12 items-center">
+            <div class="order-2 md:order-1 space-y-6 text-right">
+                <div>
+                    <span class="stat-label">Role in the Revolution</span>
+                    <h3 class="text-2xl text-white font-semibold mt-1">The Emotional Anchor</h3>
+                </div>
+                <p class="text-slate-300 ml-auto max-w-lg">
+                    While Elliot is the architect of the code, Darlene is the architect of the movement. Brilliantly skilled yet deeply lonely, she serves as the tether that keeps Elliot connected to reality—and to his past. Her journey explores themes of sibling loyalty and the heavy burden of leadership when the revolutionary dream turns into a nightmare.
+                </p>
+                <div class="grid grid-cols-2 gap-4 border-t border-white/5 pt-6 text-left">
+                    <div>
+                        <span class="stat-label">Key Asset</span>
+                        <p class="text-sm text-slate-400 mt-1">Mastery of malware development and field operations.</p>
+                    </div>
+                    <div class="text-right">
+                        <span class="stat-label">Psychology</span>
+                        <p class="text-sm text-slate-400 mt-1">Panic disorder masked by a cynical, punk-rock exterior.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="character-hero shadow-2xl order-1 md:order-2">
+                <img src="https://placehold.co/800x1000/0f172a/ffffff?text=Darlene" alt="Darlene Alderson">
+                <div class="gradient-overlay"></div>
+                <div class="absolute bottom-8 right-8 text-right">
+                    <h2 class="text-4xl text-white font-bold">Darlene Alderson</h2>
+                    <div class="flex gap-2 mt-2 justify-end">
+                        <span class="badge">Sister</span>
+                        <span class="badge">Lead Operative</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="character-card grid md:grid-cols-2 gap-12 items-center">
+            <div class="character-hero shadow-2xl">
+                <img src="https://placehold.co/800x1000/1e293b/991b1b?text=Whiterose" alt="Whiterose">
+                <div class="gradient-overlay"></div>
+                <div class="absolute bottom-8 left-8">
+                    <h2 class="text-4xl text-white font-bold">Whiterose</h2>
+                    <div class="flex gap-2 mt-2">
+                        <span class="badge">Antagonist</span>
+                        <span class="badge">Minister Zhang</span>
+                    </div>
+                </div>
+            </div>
+            <div class="space-y-6">
+                <div>
+                    <span class="stat-label">Philosophy</span>
+                    <h3 class="text-2xl text-white font-semibold mt-1">Temporal Determinism</h3>
+                </div>
+                <p class="text-slate-300">
+                    The leader of the Dark Army, Whiterose is a figure obsessed with time and parallel universes. Her character embodies the pinnacle of power—the ability to manipulate global politics and logistics to serve a singular, mysterious project. She believes the world can be "hacked" at its foundation to fix the mistakes of the past.
+                </p>
+                <div class="bg-white/5 p-6 rounded-lg border-l-4 border-red-800">
+                    <p class="text-sm italic text-slate-400">"Don't mistake my generosity for lack of control. Every second of your life belongs to me."</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="character-card grid md:grid-cols-2 gap-12 items-center">
+             <div class="space-y-6">
+                <div>
+                    <span class="stat-label">The Law</span>
+                    <h3 class="text-2xl text-white font-semibold mt-1">Duty and Isolation</h3>
+                </div>
+                <p class="text-slate-300">
+                    Dominique "Dom" DiPierro is an FBI agent who finds herself at the heart of the largest investigation in history. Her character is a mirror to Elliot’s: both are incredibly gifted, socially isolated, and find comfort in technology (in her case, her Alexa). She represents the tragedy of the "good soldier" caught in a corrupt system.
+                </p>
+                <div class="flex flex-wrap gap-4 mt-4">
+                    <div class="flex items-center gap-2">
+                        <div class="w-2 h-2 rounded-full bg-red-700"></div>
+                        <span class="text-xs uppercase tracking-tighter text-slate-500">Target: Fsociety</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <div class="w-2 h-2 rounded-full bg-red-700"></div>
+                        <span class="text-xs uppercase tracking-tighter text-slate-500">Target: Dark Army</span>
+                    </div>
+                </div>
+            </div>
+            <div class="character-hero shadow-2xl">
+                <img src="https://placehold.co/800x1000/0f172a/fca5a5?text=Dom+DiPierro" alt="Dom DiPierro">
+                <div class="gradient-overlay"></div>
+                <div class="absolute bottom-8 right-8 text-right">
+                    <h2 class="text-4xl text-white font-bold">Dom DiPierro</h2>
+                    <div class="flex gap-2 mt-2 justify-end">
+                        <span class="badge">FBI Agent</span>
+                        <span class="badge">Insomniac</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-900 border-t border-white/5 py-20 px-6">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-3 gap-12">
+            <div class="col-span-1">
+                <div class="text-xl font-bold tracking-tighter text-white mb-4">
+                    MR<span class="text-red-700 italic">.</span>ROBOT
+                </div>
+                <p class="text-xs text-slate-500 uppercase tracking-widest leading-loose">
+                    This archive is for educational and narrative analysis purposes only. All character trademarks belong to USA Network and Sam Esmail.
+                </p>
+            </div>
+            <div class="col-span-2 grid grid-cols-2 md:grid-cols-3 gap-8">
+                <div>
+                    <h4 class="text-white text-xs uppercase font-bold tracking-widest mb-4">Themes</h4>
+                    <ul class="text-sm text-slate-400 space-y-2">
+                        <li>Social Anxiety</li>
+                        <li>Corporate Greed</li>
+                        <li>Identity Crisis</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white text-xs uppercase font-bold tracking-widest mb-4">Production</h4>
+                    <ul class="text-sm text-slate-400 space-y-2">
+                        <li>Sam Esmail</li>
+                        <li>Cinematography</li>
+                        <li>Original Soundtrack</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="mt-20 pt-8 border-t border-white/5 text-center text-[10px] text-slate-600 uppercase tracking-[0.4em]">
+            &copy; 2024 Personnel Encyclopedia // Authorized Access Only
+        </div>
+    </footer>
+
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Subtly revealing sections on scroll
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = "1";
+                    entry.target.style.transform = "translateY(0)";
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.character-card').forEach(card => {
+            card.style.opacity = "0";
+            card.style.transform = "translateY(40px)";
+            card.style.transition = "all 0.8s cubic-bezier(0.2, 0.8, 0.2, 1)";
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
